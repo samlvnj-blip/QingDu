@@ -1,0 +1,20 @@
+[
+  {
+    "number": 1,
+    "fileName": "page-01.jpg",
+    "mediaType": "image/jpeg",
+    "width": 800,
+    "height": 1200,
+    "sizeBytes": 128000,
+    "size": "125 KiB"
+  },
+  {
+    "number": 2,
+    "fileName": "page-02.jpg",
+    "mediaType": "image/jpeg",
+    "width": 800,
+    "height": 1200,
+    "sizeBytes": 128000,
+    "size": "125 KiB"
+  }
+]

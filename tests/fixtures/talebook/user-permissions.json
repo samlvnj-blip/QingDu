@@ -1,0 +1,16 @@
+{
+  "sys": {},
+  "user_permissions": {
+    "users": 1,
+    "download": true,
+    "read": true,
+    "download_quota": false,
+    "user": {
+      "is_login": true,
+      "is_admin": true,
+      "is_guest": false,
+      "is_active": true,
+      "username": "SYNTHETIC_USER"
+    }
+  }
+}

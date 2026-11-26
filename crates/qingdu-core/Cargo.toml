@@ -1,0 +1,20 @@
+[package]
+name = "qingdu-core"
+version = "1.2.1"
+edition = "2021"
+description = "轻读核心逻辑：文本编码识别、书籍身份、阅读历史与进度的持久化。不依赖 Tauri，可在任意平台直接 cargo test。"
+license = "MIT"
+publish = false
+
+[dependencies]
+encoding_rs = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+url = "2"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+unrar = "0.5.8"
+quick-xml = "0"
+
+[dev-dependencies]
+tempfile = "3"

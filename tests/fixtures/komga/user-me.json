@@ -1,0 +1,13 @@
+{
+  "id": "synthetic-user",
+  "email": "test@example.invalid",
+  "roles": [
+    "ADMIN",
+    "PAGE_STREAMING",
+    "USER"
+  ],
+  "sharedAllLibraries": true,
+  "sharedLibrariesIds": [],
+  "labelsAllow": [],
+  "labelsExclude": []
+}

@@ -1,0 +1,114 @@
+name: Cross-platform validation artifacts
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Test and package on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            rust-target: aarch64-apple-darwin
+            bundle: dmg
+            artifact: QingDu-macos-arm64
+          - os: windows-2025
+            rust-target: x86_64-pc-windows-msvc
+            bundle: nsis
+            artifact: QingDu-windows-x64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.20.0
+          package-manager-cache: false
+      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        with:
+          toolchain: 1.99.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13"
+      - name: Check public source for private data
+        run: python scripts/check-public-snapshot.py . --git-checkout --skip-hashes
+      - run: npm ci
+      - run: python -m pip install --disable-pip-version-check -r tests/ui/requirements.txt
+      - run: python -m playwright install chromium
+      - name: Generate dependency inventory and bundle license texts
+        shell: bash
+        run: |
+          python scripts/generate-dependency-license-inventory.py --platform ${{ matrix.rust-target }} --output release/legal/DEPENDENCY-LICENSES.md
+          python scripts/generate-public-sbom.py --platform ${{ matrix.rust-target }} --output-dir release/legal
+          cp THIRD_PARTY_NOTICES.md release/legal/THIRD_PARTY_NOTICES.md
+          mkdir -p src-tauri/resources
+          cp -R release/legal/. src-tauri/resources/
+      - run: cargo test --locked -p qingdu-core
+      - run: cargo test --locked -p qingdu-reader
+      - run: cargo build --locked -p qingdu-reader
+      - run: node --test "tests/*.test.mjs"
+      - run: python tests/test_public_snapshot_tools.py
+      - name: Run UI tests with bundled Chromium
+        shell: bash
+        run: |
+          export CHROME_BIN="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          python tests/ui/run_ui_tests.py
+      - name: Package application bundle
+        run: npm run tauri build -- --bundles ${{ matrix.bundle }}
+      - name: Inspect and checksum macOS DMG
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          app="target/release/bundle/macos/QingDu.app"
+          test -d "$app"
+          version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")"
+          test "$version" = "$(node -p "require('./package.json').version")"
+          binary="$(find "$app/Contents/MacOS" -maxdepth 1 -type f -print -quit)"
+          test -n "$binary"
+          bundled_sbom="$(find "$app/Contents/Resources" -name SBOM.spdx.json -print -quit)"
+          test -n "$bundled_sbom"
+          otool -L "$binary" > release/legal/PLATFORM-RUNTIME-NOTES.md
+          dmg="$(find target/release/bundle/dmg -maxdepth 1 -name '*.dmg' -print -quit)"
+          test -n "$dmg"
+          hdiutil imageinfo "$dmg"
+          mkdir -p release/artifact
+          cp "$dmg" release/artifact/QingDu.dmg
+          shasum -a 256 release/artifact/QingDu.dmg | awk '{print $1 "  QingDu.dmg"}' > release/artifact/QingDu.dmg.sha256
+          cp -R release/legal release/artifact/legal
+      - name: Inspect and checksum Windows NSIS installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $dumpbin = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -find 'VC\Tools\MSVC\**\bin\Hostx64\x64\dumpbin.exe' | Select-Object -First 1
+          if (-not $dumpbin) { throw 'dumpbin.exe was not found on the Windows runner' }
+          $app = Get-ChildItem 'target/release' -Filter '*.exe' -File | Where-Object { $_.Name -notlike '*setup*' } | Select-Object -First 1
+          if (-not $app) { throw 'Tauri application executable not found' }
+          $version = (Get-Content 'package.json' | ConvertFrom-Json).version
+          if ($app.VersionInfo.ProductVersion -notlike "$version*") { throw "Unexpected application version: $($app.VersionInfo.ProductVersion)" }
+          & $dumpbin /DEPENDENTS $app.FullName | Set-Content 'release/legal/PLATFORM-RUNTIME-NOTES.md'
+          if (-not (Get-ChildItem 'target/release' -Recurse -Filter 'SBOM.spdx.json' -File | Select-Object -First 1)) { throw 'Bundled SPDX SBOM was not found' }
+          $installer = Get-ChildItem 'target/release/bundle/nsis' -Filter '*-setup.exe' -File | Select-Object -First 1
+          if (-not $installer) { throw 'NSIS installer was not produced' }
+          New-Item -ItemType Directory -Force -Path 'release/artifact' | Out-Null
+          Copy-Item $installer.FullName 'release/artifact/QingDu.exe'
+          $hash = (Get-FileHash 'release/artifact/QingDu.exe' -Algorithm SHA256).Hash.ToLowerInvariant()
+          Write-Output "Installer SHA-256: $hash"
+          "$hash  QingDu.exe" | Set-Content -NoNewline 'release/artifact/QingDu.exe.sha256'
+          Copy-Item -Recurse 'release/legal' 'release/artifact/legal'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: release/artifact/*
+          if-no-files-found: error
+          retention-days: 14

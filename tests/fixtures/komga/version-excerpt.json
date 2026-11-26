@@ -1,0 +1,14 @@
+{
+  "git": {
+    "branch": "synthetic",
+    "commit": {
+      "id": "0000000",
+      "time": "2000-01-01T00:00:00Z"
+    }
+  },
+  "build": {
+    "artifact": "komga-test",
+    "name": "synthetic",
+    "version": "0.0-test"
+  }
+}

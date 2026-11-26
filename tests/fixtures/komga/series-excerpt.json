@@ -1,0 +1,16 @@
+{
+  "content": [
+    {
+      "id": "synthetic-series-1",
+      "libraryId": "synthetic-library-1",
+      "name": "Synthetic Series",
+      "url": "/synthetic",
+      "booksCount": 3,
+      "booksReadCount": 0,
+      "booksUnreadCount": 3,
+      "booksInProgressCount": 0
+    }
+  ],
+  "number": 0,
+  "totalPages": 1
+}

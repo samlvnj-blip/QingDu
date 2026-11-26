@@ -1,0 +1,25 @@
+# 构建产物
+/target/
+/dist/
+node_modules/
+src-tauri/gen/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 绝不提交凭据与本地配置
+.env
+.env.*
+*.pem
+*.p12
+*credentials*
+*secret*
+*.corrupt-*
+
+# 测试临时文件
+__pycache__/
+*.pyc
+/release/

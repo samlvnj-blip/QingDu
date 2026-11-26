@@ -1,0 +1,239 @@
+{
+  "schema": 1,
+  "review": "OPEN-3F upstream review at locked versions",
+  "cargo": [
+    {
+      "name": "alloc-stdlib",
+      "version": "0.3.0",
+      "checksum": "0b5c1865780388bfa186411ab5f247819487fc4864c6e9c3106611fa347586e1",
+      "repository": "https://github.com/dropbox/rust-alloc-no-stdlib",
+      "commit": "0a81fd6928ea3b33c8cd484aa4575d50ffb98012",
+      "path": "alloc-stdlib",
+      "license_evidence": "licenses/upstream/alloc-stdlib-0.3.0-LICENSE.txt",
+      "evidence_sha256": "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae",
+      "resolution": "BSD-3-Clause full text and copyright notice included; no separate NOTICE file at package root."
+    },
+    {
+      "name": "block2",
+      "version": "0.6.2",
+      "checksum": "cdeb9d870516001442e364c5220d3574d2da8dc765554b4a617230d33fa58ef5",
+      "repository": "https://github.com/madsmtm/objc2",
+      "commit": "b4167b582b2f75f9a1be75495c41b765344fd03c",
+      "path": "crates/block2",
+      "license_evidence": "licenses/upstream/objc2-0.6.5-LICENSE.md",
+      "evidence_sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+      "resolution": "Upstream repository licensing policy plus full SPDX license texts included; no package-specific NOTICE found."
+    },
+    {
+      "name": "dispatch2",
+      "version": "0.3.1",
+      "checksum": "1e0e367e4e7da84520dedcac1901e4da967309406d1e51017ae1abfb97adbd38",
+      "repository": "https://github.com/madsmtm/objc2",
+      "commit": "8852b424193ca41602281b3d7540d7c8ed51e49a",
+      "path": "crates/dispatch2",
+      "license_evidence": "licenses/upstream/objc2-0.6.5-LICENSE.md",
+      "evidence_sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+      "resolution": "Upstream repository licensing policy plus full SPDX license texts included; no package-specific NOTICE found."
+    },
+    {
+      "name": "objc2",
+      "version": "0.6.5",
+      "checksum": "08849bbd4767dfae9457696856ae1c84fe4e0281bbe4a7abff2d0e06fb7981f8",
+      "repository": "https://github.com/madsmtm/objc2",
+      "commit": "d7d2fa23ceaa5e6096c923b081040e5d81b3b9df",
+      "path": "crates/objc2",
+      "license_evidence": "licenses/upstream/objc2-0.6.5-LICENSE.md",
+      "evidence_sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+      "resolution": "Upstream identifies MIT; full SPDX license text included; no package-specific NOTICE found."
+    },
+    {
+      "name": "objc2-app-kit",
+      "version": "0.3.2",
+      "checksum": "d49e936b501e5c5bf01fda3a9452ff86dc3ea98ad5f283e1455153142d97518c",
+      "repository": "https://github.com/madsmtm/objc2",
+      "commit": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b",
+      "path": "framework-crates/objc2-app-kit",
+      "license_evidence": "licenses/upstream/objc2-0.6.5-LICENSE.md",
+      "evidence_sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+      "resolution": "Upstream tri-license policy and full Zlib, Apache-2.0 and MIT texts included; no separate NOTICE found."
+    },
+    {
+      "name": "objc2-core-foundation",
+      "version": "0.3.2",
+      "checksum": "2a180dd8642fa45cdb7dd721cd4c11b1cadd4929ce112ebd8b9f5803cc79d536",
+      "repository": "https://github.com/madsmtm/objc2",
+      "commit": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b",
+      "path": "framework-crates/objc2-core-foundation",
+      "license_evidence": "licenses/upstream/objc2-0.6.5-LICENSE.md",
+      "evidence_sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+      "resolution": "Upstream tri-license policy and full Zlib, Apache-2.0 and MIT texts included; no separate NOTICE found."
+    },
+    {
+      "name": "objc2-core-graphics",
+      "version": "0.3.2",
+      "checksum": "e022c9d066895efa1345f8e33e584b9f958da2fd4cd116792e15e07e4720a807",
+      "repository": "https://github.com/madsmtm/objc2",
+      "commit": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b",
+      "path": "framework-crates/objc2-core-graphics",
+      "license_evidence": "licenses/upstream/objc2-0.6.5-LICENSE.md",
+      "evidence_sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+      "resolution": "Upstream tri-license policy and full Zlib, Apache-2.0 and MIT texts included; no separate NOTICE found."
+    },
+    {
+      "name": "objc2-encode",
+      "version": "4.1.0",
+      "checksum": "ef25abbcd74fb2609453eb695bd2f860d389e457f67dc17cafc8b8cbc89d0c33",
+      "repository": "https://github.com/madsmtm/objc2",
+      "commit": "8d214f5477365ffcbcbb7de058c86ed9a518efb7",
+      "path": "crates/objc2-encode",
+      "license_evidence": "licenses/upstream/objc2-0.6.5-LICENSE.md",
+      "evidence_sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+      "resolution": "Upstream identifies MIT; full SPDX license text included; no package-specific NOTICE found."
+    },
+    {
+      "name": "objc2-exception-helper",
+      "version": "0.1.1",
+      "checksum": "c7a1c5fbb72d7735b076bb47b578523aedc40f3c439bea6dfd595c089d79d98a",
+      "repository": "https://github.com/madsmtm/objc2",
+      "commit": "8d214f5477365ffcbcbb7de058c86ed9a518efb7",
+      "path": "crates/objc2-exception-helper",
+      "license_evidence": "licenses/upstream/objc2-0.6.5-LICENSE.md",
+      "evidence_sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+      "resolution": "Upstream tri-license policy and full Zlib, Apache-2.0 and MIT texts included; no separate NOTICE found."
+    },
+    {
+      "name": "objc2-foundation",
+      "version": "0.3.2",
+      "checksum": "e3e0adef53c21f888deb4fa59fc59f7eb17404926ee8a6f59f5df0fd7f9f3272",
+      "repository": "https://github.com/madsmtm/objc2",
+      "commit": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b",
+      "path": "framework-crates/objc2-foundation",
+      "license_evidence": "licenses/upstream/objc2-0.6.5-LICENSE.md",
+      "evidence_sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+      "resolution": "Upstream identifies MIT; full SPDX license text included; no package-specific NOTICE found."
+    },
+    {
+      "name": "objc2-io-surface",
+      "version": "0.3.2",
+      "checksum": "180788110936d59bab6bd83b6060ffdfffb3b922ba1396b312ae795e1de9d81d",
+      "repository": "https://github.com/madsmtm/objc2",
+      "commit": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b",
+      "path": "framework-crates/objc2-io-surface",
+      "license_evidence": "licenses/upstream/objc2-0.6.5-LICENSE.md",
+      "evidence_sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+      "resolution": "Upstream tri-license policy and full Zlib, Apache-2.0 and MIT texts included; no separate NOTICE found."
+    },
+    {
+      "name": "objc2-quartz-core",
+      "version": "0.3.2",
+      "checksum": "96c1358452b371bf9f104e21ec536d37a650eb10f7ee379fff67d2e08d537f1f",
+      "repository": "https://github.com/madsmtm/objc2",
+      "commit": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b",
+      "path": "framework-crates/objc2-quartz-core",
+      "license_evidence": "licenses/upstream/objc2-0.6.5-LICENSE.md",
+      "evidence_sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+      "resolution": "Upstream tri-license policy and full Zlib, Apache-2.0 and MIT texts included; no separate NOTICE found."
+    },
+    {
+      "name": "objc2-web-kit",
+      "version": "0.3.2",
+      "checksum": "b2e5aaab980c433cf470df9d7af96a7b46a9d892d521a2cbbb2f8a4c16751e7f",
+      "repository": "https://github.com/madsmtm/objc2",
+      "commit": "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b",
+      "path": "framework-crates/objc2-web-kit",
+      "license_evidence": "licenses/upstream/objc2-0.6.5-LICENSE.md",
+      "evidence_sha256": "7f976f7e9cb2d87df7230606feb932c3f21ac0e664045a775b600046ff850c54",
+      "resolution": "Upstream tri-license policy and full Zlib, Apache-2.0 and MIT texts included; no separate NOTICE found."
+    },
+    {
+      "name": "selectors",
+      "version": "0.38.0",
+      "checksum": "8adfa1c298912827b8a28b223b3b874357397ae706e6190acd9bf28cee99114d",
+      "repository": "https://github.com/servo/stylo",
+      "commit": "572ecba2d1600e7c3d490586692a209faf703baa",
+      "path": "selectors",
+      "license_evidence": "licenses/spdx/MPL-2.0.txt",
+      "evidence_sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+      "resolution": "No upstream LICENSE/NOTICE file at the locked source tree root; selectors/src/lib.rs contains MPL-2.0 header and Cargo metadata declares MPL-2.0. Full MPL text included."
+    },
+    {
+      "name": "tauri-plugin",
+      "version": "2.7.2",
+      "checksum": "67fb21a77e8f94e8beb3325e583102488659365af0a3948b7ea244c5b779c291",
+      "repository": "https://github.com/tauri-apps/tauri",
+      "commit": "59b63ab500da9859f12d8888c3298bc29bba0b92",
+      "path": "crates/tauri-plugin",
+      "license_evidence": "licenses/upstream/tauri-LICENSE-MIT.txt;licenses/upstream/tauri-LICENSE-APACHE-2.0.txt",
+      "evidence_sha256": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d;0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "resolution": "Both upstream license texts included; source headers identify Tauri Programme within The Commons Conservancy; no separate NOTICE file at source root."
+    },
+    {
+      "name": "unrar_sys",
+      "version": "0.5.8",
+      "checksum": "8b77675b883cfbe6bf41e6b7a5cd6008e0a83ba497de3d96e41a064bbeead765",
+      "repository": "https://github.com/muja/unrar.rs",
+      "commit": "8fe139781b92d0678afecc568496f5805401a6c4",
+      "path": "unrar_sys",
+      "license_evidence": "licenses/upstream/unrar.rs-LICENSE-MIT.txt;licenses/upstream/unrar.rs-LICENSE-APACHE.txt",
+      "evidence_sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3;62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "resolution": "Rust wrapper dual-license texts and separate vendored RARLAB UnRAR license included; full RARLAB text SHA-256 6ecc1687808b7d66b24f874755abfed7464d9751ed0001cd4e8e5d9bf397ff8a."
+    },
+    {
+      "name": "webview2-com",
+      "version": "0.39.1",
+      "checksum": "3f89fca7a704cee10dcb3654c1dbb8941d1783132f1917358af75bec37a7d7e6",
+      "repository": "https://github.com/wravery/webview2-rs",
+      "commit": "edc2caf886175ccaebe86078c9cfe1ae2a187328",
+      "path": "crates/webview2-com",
+      "license_evidence": "licenses/upstream/webview2-rs-LICENSE.txt",
+      "evidence_sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73",
+      "resolution": "MIT license text from exact upstream source revision included; no separate NOTICE file at package root."
+    },
+    {
+      "name": "webview2-com-macros",
+      "version": "0.8.1",
+      "checksum": "67a921c1b6914c367b2b823cd4cde6f96beec77d30a939c8199bb377cf9b9b54",
+      "repository": "https://github.com/wravery/webview2-rs",
+      "commit": "dffa41a8a46d3f5565eefbff2de57d38d399f158",
+      "path": "crates/callback-macros",
+      "license_evidence": "licenses/upstream/webview2-rs-LICENSE.txt",
+      "evidence_sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73",
+      "resolution": "MIT license text from exact upstream source revision included; no separate NOTICE file at package root."
+    },
+    {
+      "name": "webview2-com-sys",
+      "version": "0.39.1",
+      "checksum": "b3a07132775117d6065853d9d1178157b8c90e228de47129d6bce2c7edebedfb",
+      "repository": "https://github.com/wravery/webview2-rs",
+      "commit": "edc2caf886175ccaebe86078c9cfe1ae2a187328",
+      "path": "crates/bindings",
+      "license_evidence": "licenses/upstream/webview2-rs-LICENSE.txt",
+      "evidence_sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73",
+      "resolution": "MIT license text from exact upstream source revision included; no separate NOTICE file at package root."
+    }
+  ],
+  "npm": [
+    {
+      "name": "@tauri-apps/cli-darwin-arm64",
+      "version": "2.12.4",
+      "integrity": "sha512-OxqKSckIkoJ6vX2AjifIJpTasFC0Hbdoo7gEiCmAjauABO3U8m2MRsLWe+QTiBwDx1mIrvgA+rvI7tvDnbnHVg==",
+      "repository": "https://github.com/tauri-apps/tauri",
+      "source": "tauri-cli-v2.12.4",
+      "commit": "993038c49185307dfc895ab7657d77ca0d5ed7c7",
+      "license_evidence": "licenses/upstream/tauri-LICENSE-MIT.txt;licenses/upstream/tauri-LICENSE-APACHE-2.0.txt",
+      "evidence_sha256": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d;0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "resolution": "npm platform binary package contains no license file; lock integrity pins package, package metadata names Tauri Programme within The Commons Conservancy, and exact upstream tag supplies both full license texts."
+    },
+    {
+      "name": "@tauri-apps/cli-win32-x64-msvc",
+      "version": "2.12.4",
+      "integrity": "sha512-DJhDeCqjLDNMWYFy7ZS8cfeAHX2RK0RbQMLiA3bMVVkXRDJ4NBYiHriGqsUhsr9iG41aTb+dJGkFPmPw1gWwVw==",
+      "repository": "https://github.com/tauri-apps/tauri",
+      "source": "tauri-cli-v2.12.4",
+      "commit": "993038c49185307dfc895ab7657d77ca0d5ed7c7",
+      "license_evidence": "licenses/upstream/tauri-LICENSE-MIT.txt;licenses/upstream/tauri-LICENSE-APACHE-2.0.txt",
+      "evidence_sha256": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d;0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "resolution": "Windows platform package lock integrity recorded; package's upstream Tauri release provides both full license texts."
+    }
+  ]
+}

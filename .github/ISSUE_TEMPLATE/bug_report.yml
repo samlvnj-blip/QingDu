@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible problem in QingDu
+body:
+  - type: markdown
+    attributes:
+      value: Do not include passwords, API keys, private server addresses, personal book lists, or unredacted logs.
+  - type: input
+    id: version
+    attributes:
+      label: QingDu version
+      placeholder: e.g. 1.2.1
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - macOS Apple Silicon
+        - Windows x64
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true

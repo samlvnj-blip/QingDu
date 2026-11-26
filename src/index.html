@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>轻读</title>
+  <script>try { const t = localStorage.getItem("qingdu-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}</script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">轻<span>读</span></div>
+    <div class="fileInfo">
+      <div id="fileName">还没有打开文件</div>
+      <div id="fileMeta">文件只在本机读取，不会上传</div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="openBtn" type="button">打开文件</button>
+      <button class="btn" id="closeBookBtn" type="button" hidden>✕ 关闭本书</button>
+      <button class="btn" id="layoutBtn" type="button" aria-expanded="false">排版</button>
+      <button class="btn" id="appearanceBtn" type="button" aria-expanded="false">外观</button>
+      <button class="btn" id="libraryBtn" type="button" aria-expanded="false">书库</button>
+      <button class="btn" id="historyBtn" type="button">历史记录 <span id="historyCount">0</span></button>
+      <button class="btn" id="underlineBtn" type="button" title="打开或关闭全文下划线，不需要选中文字" aria-pressed="true" disabled>U̲ 关闭下划线</button>
+      <button class="btn primary" id="playBtn" type="button" data-playing="false" disabled>▶ 开始滚动</button>
+      <button class="btn" id="fullscreenBtn" type="button" title="切换全屏">⛶ 全屏</button>
+      <div class="speedBox">
+        <label for="speed">速度</label>
+        <input id="speed" type="range" min="1" max="300" step="1" value="30" aria-label="自动滚动速度，像素每秒">
+        <span id="speedValue">30 px/s</span>
+      </div>
+      <div class="fontBox">
+        <label for="fontSize">字号</label>
+        <input id="fontSize" type="range" min="12" max="60" step="1" value="20" aria-label="阅读字体大小，像素">
+        <span id="fontSizeValue">20 px</span>
+      </div>
+      <div id="comicControls" class="comicControls" hidden>
+        <button class="btn" id="comicPrev" type="button">上一组</button>
+        <button class="btn primary" id="comicPlay" type="button">▶ 自动翻页</button>
+        <button class="btn" id="comicNext" type="button">下一组</button>
+        <button class="btn" id="comicPrevChapter" type="button" disabled>上一话</button>
+        <button class="btn" id="comicNextChapter" type="button" disabled>下一话</button>
+        <label><input id="comicAutoNext" type="checkbox" checked> 自动播放下一话</label>
+        <label>间隔 <input id="comicInterval" type="range" min="1" max="6" step="0.5" value="3"><output id="comicIntervalValue">3 秒/组</output></label>
+        <button class="btn" id="comicDirection" type="button" aria-pressed="false">从左往右</button>
+        <label><input id="comicCover" type="checkbox" checked> 封面单独</label>
+        <span id="comicPageCount"></span>
+        <div id="comicChapterPrompt" class="comicChapterPrompt" role="status" aria-live="polite" hidden>
+          <span id="comicChapterText"></span>
+          <button class="btn" id="comicChapterCancel" type="button" hidden>取消</button>
+          <button class="btn primary" id="comicChapterPlay" type="button" hidden>播放下一话</button>
+        </div>
+      </div>
+    </div>
+    <section id="layoutPanel" class="layoutPanel" hidden aria-label="排版设置">
+      <label>模式 <select id="layoutMode"><option value="smart">智能整理</option><option value="original">原始排版</option></select></label>
+      <label>行距 <input id="lineHeight" type="range" min="1.4" max="2.6" step="0.1" value="2"><output id="lineHeightValue">2.0</output></label>
+      <label>段距 <input id="paraGap" type="range" min="0" max="1.6" step="0.1" value="0.6"><output id="paraGapValue">0.6 em</output></label>
+      <label><input id="indent" type="checkbox" checked> 段首缩进</label>
+      <span id="layoutNote" class="layoutNote"></span>
+      <label><input id="adFilter" type="checkbox" checked> 过滤广告</label>
+      <label class="adWordsControl">自定义屏蔽词 <textarea id="adWords" rows="3" maxlength="2000" aria-label="自定义屏蔽词，每行一个" placeholder="每行一个屏蔽词"></textarea></label>
+      <button id="saveAdWordsBtn" class="btn" type="button">保存屏蔽词</button>
+      <button id="adFilterReviewBtn" class="btn" type="button" aria-expanded="false" aria-controls="adFilterList" disabled>已过滤 0 行广告</button>
+      <div id="adFilterList" class="adFilterList" hidden></div>
+    </section>
+    <section id="libraryPanel" class="layoutPanel libraryPanel" hidden aria-label="书库设置">
+      <h3>TaleBook</h3>
+      <label for="serverUrl">TaleBook 地址</label><input id="serverUrl" type="text" aria-label="TaleBook 地址" placeholder="https://books.example">
+      <label><input id="serverLoginToggle" type="checkbox"> 使用账号登录</label>
+      <label id="serverUsernameLabel" for="serverUsername" hidden>用户名</label><input id="serverUsername" type="text" autocomplete="username" aria-label="用户名" hidden>
+      <label id="serverPasswordLabel" for="serverPassword" hidden>密码</label><input id="serverPassword" type="password" autocomplete="new-password" aria-label="密码" placeholder="" hidden>
+      <button id="saveServerBtn" class="btn" type="button">保存</button>
+      <button id="testServerBtn" class="btn" type="button">测试连接</button>
+      <span id="serverResult" class="serverResult" role="status" aria-live="polite"></span>
+      <small class="layoutNote">密码保存在系统钥匙串中,不会写入任何文件。</small>
+      <hr>
+      <h3>Komga</h3>
+      <label for="komgaUrl">Komga 地址</label><input id="komgaUrl" type="text" aria-label="Komga 地址" placeholder="https://comics.example">
+      <label for="komgaAuthMode">认证方式</label><select id="komgaAuthMode"><option value="basic">用户名和密码</option><option value="apikey">API Key</option></select>
+      <label id="komgaUsernameLabel" for="komgaUsername">用户名</label><input id="komgaUsername" type="text" autocomplete="username" aria-label="Komga 用户名">
+      <label id="komgaSecretLabel" for="komgaSecret">密码</label><input id="komgaSecret" type="password" autocomplete="new-password" aria-label="Komga 密码">
+      <button class="btn" id="komgaSaveBtn" type="button">保存 Komga</button>
+      <button class="btn" id="komgaTestBtn" type="button">测试连接</button>
+      <span id="komgaResult" class="serverResult" role="status" aria-live="polite"></span>
+      <small class="layoutNote">Komga 凭据保存在系统钥匙串中。</small>
+    </section>
+    <section id="appearancePanel" class="layoutPanel" hidden aria-label="外观设置">
+      <div class="appearanceGroup">
+        <label for="fontFamily">正文</label>
+        <select id="fontFamily" aria-label="正文字体">
+          <optgroup label="预设">
+            <option value="song">宋体</option><option value="hei">黑体</option>
+            <option value="kai">楷体</option><option value="fang">仿宋</option>
+          </optgroup>
+          <optgroup id="importedFonts" label="已导入"></optgroup>
+          <option value="custom">自定义…</option>
+        </select>
+        <button id="importFontBtn" class="btn" type="button">导入字体…</button>
+        <button id="deleteFontBtn" class="btn" type="button" hidden>删除字体</button>
+        <input id="fontCustom" type="text" maxlength="60" aria-label="自定义字体名称" placeholder="输入本机字体名" hidden>
+        <span id="fontAvailability" class="layoutNote"></span>
+        <label><input id="fontBold" type="checkbox"> 正文加粗</label>
+        <label for="theme">主题</label>
+        <select id="theme" aria-label="主题"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select>
+      </div>
+    </section>
+  </header>
+
+  <div id="libraryBrowseOverlay" class="historyOverlay libraryBrowseOverlay" hidden>
+    <section class="historyPanel libraryBrowsePanel" role="dialog" aria-modal="true" aria-label="书库">
+      <div class="historyHeader"><h2>书库</h2><div class="libraryBrowseActions">
+        <input id="librarySearch" type="search" placeholder="搜索书名" aria-label="搜索书名">
+        <button class="btn" id="librarySettingsBtn" type="button">⚙ 服务器设置</button>
+        <button class="btn" id="libraryBrowseClose" type="button">关闭 ✕</button>
+      </div></div>
+      <div class="libraryTabs" role="tablist" aria-label="书库来源"><button id="talebookTab" class="btn" type="button" role="tab" aria-selected="true">TaleBook</button><button id="komgaTab" class="btn" type="button" role="tab" aria-selected="false">Komga</button></div>
+      <div id="talebookLibraryPane" role="tabpanel">
+      <div id="libraryServerInfo" class="historyHint" role="status" aria-live="polite">正在连接 TaleBook…</div>
+      <div id="libraryBrowseList" class="historyList"></div>
+      <div class="historyFoot"><span id="libraryBrowseStatus" class="historyHint"></span><button class="btn" id="libraryLoadMore" type="button" hidden>加载更多</button></div>
+      </div>
+      <div id="komgaLibraryPane" role="tabpanel" hidden>
+        <div class="komgaBrowseToolbar"><label for="komgaLibrarySelect">书库</label><select id="komgaLibrarySelect"></select><button class="btn" id="komgaBackBtn" type="button" hidden>返回系列</button></div>
+        <div id="komgaLibraryInfo" class="historyHint" role="status" aria-live="polite"></div>
+        <div id="komgaBrowseList" class="historyList komgaBrowseList"></div>
+        <div class="historyFoot"><span id="komgaBrowseStatus" class="historyHint"></span><button class="btn" id="komgaLoadMore" type="button" hidden>加载更多</button></div>
+      </div>
+    </section>
+  </div>
+
+  <main id="readingArea" tabindex="0" aria-label="阅读内容">
+    <div id="empty" class="empty">
+      <div class="emptySymbol">📖</div>
+      <h1>安静地读一本书</h1>
+      <p>打开 TXT 或 CBZ、ZIP、CBR、RAR 文件（也可以直接拖进窗口）后即可阅读；历史记录会保存每本书的位置。</p>
+      <button id="emptyOpenBtn" class="btn primary" type="button">选择文件</button>
+    </div>
+    <article id="content" hidden></article>
+    <section id="comicViewer" class="comicViewer" hidden aria-label="漫画阅读器">
+      <div id="comicStage" class="comicStage"></div>
+      <div id="comicPrefetch" class="comicPrefetch" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <div id="historyOverlay" class="historyOverlay" hidden>
+    <aside class="historyPanel" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+      <div class="historyHeader">
+        <h2 id="historyTitle">最近阅读</h2>
+        <button class="btn" id="closeHistoryBtn" type="button">关闭 ✕</button>
+      </div>
+      <div class="historyList" id="historyList"></div>
+      <div class="historyFoot">
+        <span class="historyHint" id="cacheHint"></span>
+        <span class="historyActions">
+          <button class="btn" id="clearCacheBtn" type="button">清理缓存</button>
+          <button class="btn" id="clearHistoryBtn" type="button">清空记录</button>
+        </span>
+      </div>
+    </aside>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <footer>
+    <span id="status">空格：开始 / 暂停　　全文下划线：一键开关　　Ctrl/⌘ + O：打开文件</span>
+    <div class="progressOuter" aria-hidden="true"><div id="progressFill"></div></div>
+    <span id="progressText">0%</span>
+  </footer>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

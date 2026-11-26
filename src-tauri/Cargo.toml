@@ -1,0 +1,21 @@
+[package]
+name = "qingdu-reader"
+version = "1.2.1"
+description = "轻读 QingDu Reader：宽屏、自动滚动的轻量桌面阅读器"
+license = "MIT"
+edition = "2021"
+publish = false
+
+[lib]
+name = "qingdu_reader_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+qingdu-core = { path = "../crates/qingdu-core" }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "cookies"] }
+keyring = { version = "3", features = ["apple-native", "windows-native"] }

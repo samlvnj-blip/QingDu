@@ -1,0 +1,15 @@
+{
+  "err": "ok",
+  "book": {
+    "id": 42,
+    "title": "Synthetic Sample",
+    "author": "Test Author",
+    "files": [
+      {
+        "format": "MOBI",
+        "size": 1024,
+        "href": "/api/book/42.MOBI"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "content": [
+    {
+      "id": "synthetic-book-1",
+      "seriesId": "synthetic-series-1",
+      "seriesTitle": "Synthetic Series",
+      "libraryId": "synthetic-library-1",
+      "name": "Synthetic Volume 1",
+      "number": 1,
+      "url": "/synthetic/Synthetic-Volume-1.cbz",
+      "media": {
+        "status": "READY",
+        "mediaType": "application/zip"
+      },
+      "sizeBytes": 4096
+    }
+  ],
+  "number": 0,
+  "totalPages": 1
+}
