@@ -100,6 +100,7 @@ class PublicSnapshotSecurityTests(unittest.TestCase):
 
     def test_allows_only_known_public_hidden_paths(self):
         self.assertIsNone(CHECKER.validate_relative_path(".gitignore"))
+        self.assertIsNone(CHECKER.validate_relative_path(".gitattributes"))
         self.assertIsNone(CHECKER.validate_relative_path(".github/workflows/ci.yml"))
         self.assertEqual(CHECKER.validate_relative_path(".env"), "unapproved hidden path")
         self.assertEqual(CHECKER.validate_relative_path("docs/research/private.md"), "private or build-only path")

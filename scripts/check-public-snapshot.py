@@ -46,7 +46,7 @@ GENERATED_DIRS = {"target", "node_modules", "release", ".git", "__pycache__", "g
 
 def hidden_path_problem(relative: str) -> str | None:
     parts = PurePosixPath(relative).parts
-    if relative == ".gitignore":
+    if relative in {".gitignore", ".gitattributes"}:
         return None
     if parts and parts[0] == ".github" and relative in HIDDEN_GITHUB_FILES:
         return None
